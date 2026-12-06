@@ -15,7 +15,7 @@ $db=mysqli_connect('localhost','root','','HealthcareChatbot');
 if(isset($_POST['createAccount'])){
   $name=mysqli_real_escape_string($db,$_POST['name']);
   $email=mysqli_real_escape_string($db,$_POST['email1']);
-  $phone=mysqli_real_escape_string($db,$_POST['phone']);
+  $phone=(int)$_POST['phone'];
   $password1=mysqli_real_escape_string($db,$_POST['pwd1']);
   $password2=mysqli_real_escape_string($db,$_POST['pwd2']);
 
@@ -98,11 +98,11 @@ if(isset($_POST['login'])){
   }
 }
 
-if(isset($_POST['update'])){
+if(isset($_POST['update']) && isset($_SESSION['email_id'])){
     $data = array();
     $data[0]=mysqli_real_escape_string($db,$_POST['name']);
-    $data[1]=mysqli_real_escape_string($db,$_POST['email1']);
-    $data[2]=mysqli_real_escape_string($db,$_POST['phone']);
+    $data[1]=mysqli_real_escape_string($db,$_SESSION['email_id']);
+    $data[2]=(int)$_POST['phone'];
     $data[3]=mysqli_real_escape_string($db,$_POST['pwd1']);
     $data[4]=mysqli_real_escape_string($db,$_POST['pwd2']);
 
